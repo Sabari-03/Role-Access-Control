@@ -1,0 +1,55 @@
+<form [formGroup]="filterform" class="search-panel">
+    <mat-form-field appearance="outline">
+        <mat-label>Role</mat-label>
+        <input matInput formControlName="role" placeholder = "Enter Role" />
+        <button mat-icon-button matsuffix><mat-icon>search</mat-icon></button>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Access Control type</mat-label>
+            <mat-select formControlName="AccessType">
+                <mat-option value="field Level">Field Level</mat-option>
+                <mat-option value="screen Level">Screen Level</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Case Category</mat-label>
+            <mat-select formControlName="caseCategory" multiple>
+                <mat-option value="nri">NRI</mat-option>
+                <mat-option value="corporate">Corporate</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Case Sub Category</mat-label>
+            <mat-select formControlName="subCategory">
+                <mat-option value="address">Address</mat-option>
+                <mat-option value="stop">Stop</mat-option>      
+            </mat-select>
+        </mat-form-field>
+
+        <div>
+            <button mat-raised-button color="primary">Apply</button>
+            <button mat-raised-button color="warn">Reset</button>
+        </div>
+
+        <form [formGroup]="filterForm" class="filter-form-row">
+            <button mat-button color="primary" (click)="clearFilter()">Clear</button>
+            <button mat-button color="primary" (click)="search()">Search</button>
+        </form>
+
+        <div *ngIf="showTable">
+            <mat-card>
+                <mat-table [dataSource]="filteredData">
+                    <ng-container matColumnDef="caseCategory">
+                        <mat-header-cell *matHeaderCellDef> Case Category </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.caseCategory}} </mat-cell>
+                    </ng-container>
+                    
+                    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                </mat-table>
+            </mat-card>
+
+        </div>

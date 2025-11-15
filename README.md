@@ -1,59 +1,88 @@
-# RoleAccessControl
+## Overview
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.3.
+This Angular application is developed for the Infosys UI engineer round. It features a pixel-perfect sidebar navigation, dynamic filter/search bar, and an access controls table that follows the given design specifications[attached_image:1].
 
-## Development server
+---
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- *Sidebar Navigation:* Vertical blue sidebar with icons and highlighted active section.
+- *Search/Filter Panel:* 
+  - Input field for Role (with search icon)
+  - Dropdown for Access Control Type
+  - Multi-select chips for Case Category and Case Sub-category
+  - Clear and Search buttons for user actions
+- *Access Controls Table:* 
+  - Table appears after clicking Search, showing filtered data
+  - Columns: Case Category, Case Sub-category, Field Name, Access Type, Masking Preview, and Actions
+  - Responsive, clean Material design
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Tech Stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular 17+
+- Angular Material UI
+- TypeScript & SCSS
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Installation
 
-```bash
-ng generate --help
-```
+1. *Clone the repository:*git clone 
+cd role-access-control
+2. *Install dependencies:*npm install
+3. *Run the development server:*ng serve- Open [http://localhost:4200](http://localhost:4200) in your browser
 
-## Building
+---
 
-To build the project run:
+## Usage
 
-```bash
-ng build
-```
+- Use the sidebar icons to navigate sections (if routing is implemented).
+- Use the search bar to filter data:
+- Click Search to display the table.
+- Click Clear to reset all filters and hide the table.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## Main Files & Folders
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+- src/app/maintain/ – Main component logic and table UI
+- src/app/sidebar/ – Sidebar navigation component
+- styles.css – Layout and sidebar styles
+- assets/ – Icons, images, test SVGs
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+## Required Angular Modules
 
-For end-to-end (e2e) testing, run:
+Ensure these imports are in your app.module.ts:import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { MatChipsModule } from '@angular/material/chips';
+import { ReactiveFormsModule } from '@angular/forms';
+---
 
-```bash
-ng e2e
-```
+## Customization
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- Update icons in the sidebar (see sidebar.component.html) using Material or SVG icons.
+- Change test data or columns in maintain.component.ts.
+- Modify colors/padding in styles.css to fit assessment design.
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Submission Instructions
+
+- Put all code, assets, and this README in the final submission folder (output/ as required).
+- Submit only through the WECP portal. No README = No evaluation.
+
+---
+
+## Author
+
+- Sabari Nath B
+- Submission 15: November 2025
